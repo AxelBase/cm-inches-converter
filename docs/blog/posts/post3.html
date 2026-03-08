@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link href="../../_app/immutable/entry/start.C3NZfGAs.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DtM9HVP2.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CmOSoiJS.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CJ6UKh62.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/app.CM1-cQjB.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CWs9Ho-9.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/ClENoBsT.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BRatV02O.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/0.BFMAWcIz.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/Zm7lRaEq.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/Ct7iaims.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DhOwb2dM.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/crqCdsWU.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/6.CxHKN5LW.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BOAFztkn.js" rel="modulepreload">
+		<!--1al8b51--><meta name="description" content="Understand the reactive system that powers instant two-way conversion: type in one field and see the other update immediately with perfect synchronization."/> <meta property="og:title" content="How Live Bidirectional Updates Work | CM Inches Insights"/> <meta property="og:description" content="Understand the reactive system that powers instant two-way conversion: type in one field and see the other update immediately with perfect synchronization."/> <meta property="og:url" content="../../blog/posts/post3"/> <meta property="og:type" content="article"/> <meta name="twitter:card" content="summary_large_image"/><!----><title>How Live Bidirectional Updates Work | CM Inches Insights</title>
+		<link href="../../_app/immutable/assets/0.8enFpCjo.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/6.DhvSjaOT.css" rel="stylesheet">
+
+    <title>AxelBase | CM ↔ Inches Converter</title>
+    <link rel="icon" href="../../AxelLab-Logo.ico" />
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><header class="custom-navbar sticky-top shadow-sm svelte-12qhfyh"><nav class="container d-flex justify-content-between align-items-center py-3"><div class="d-flex align-items-center gap-3"><a href="../../" class="d-flex align-items-center text-decoration-none"><img src="../../AxelLab-Logo.ico" alt="Logo" class="logo-img me-2 svelte-12qhfyh"/> <span class="brand-name svelte-12qhfyh">AxelBase</span></a> <div class="position-relative"><button class="coffee-btn d-flex align-items-center gap-2 svelte-12qhfyh"><span class="d-none d-md-inline">Coffee</span></button> <!--[-1--><!--]--></div></div> <ul class="nav-links d-none d-lg-flex m-0 list-unstyled gap-4 svelte-12qhfyh"><li><a href="../../" class="svelte-12qhfyh">Home</a></li> <li><a href="../../#about" class="svelte-12qhfyh">About</a></li> <li><a href="../../#how-to-use" class="svelte-12qhfyh">How to Use</a></li> <li><a href="../../#faq" class="svelte-12qhfyh">FAQ</a></li> <li><a href="../../blog" class="svelte-12qhfyh">Blog</a></li></ul></nav></header> <main class="container py-5"><!--[--><!--[--><div class="container fade-in post-layout svelte-1al8b51"><div class="breadcrumbs svelte-1al8b51"><a href="../../blog" class="svelte-1al8b51">Blog</a> <span>/</span> <p class="svelte-1al8b51">How Live Bidirectional Updates Work</p></div> <article class="prose svelte-1al8b51"><h1 class="svelte-1al8b51">How Live Bidirectional Updates Work</h1> <p class="post-meta svelte-1al8b51">Published: March 15, 2026</p> <p class="svelte-1al8b51">One of the most satisfying parts of using this converter is the feeling that both fields stay perfectly in sync. You type a number in the centimeters box and the inches value appears instantly. You switch to inches and centimeters updates just as fast. This seamless experience comes from careful design of event handling and state management inside the browser.</p> <h2 class="svelte-1al8b51">The Basic Mechanism</h2> <p class="svelte-1al8b51">Each input field listens for every keystroke through the standard input event. When you type, the tool reads the current value of the active field, performs the conversion using the 2.54 factor, rounds the result to exactly five decimal places, and immediately writes the new value into the other field. Because updates happen only when the user types, there is no unnecessary calculation running in the background.</p> <h2 class="svelte-1al8b51">Avoiding Update Loops</h2> <p class="svelte-1al8b51">If both fields updated each other without any control, the tool could enter an infinite loop of tiny rounding changes. To prevent this, the converter tracks which field the user last edited. It only recalculates from the currently active field and ignores changes coming from the passive field. This simple direction check keeps everything stable and predictable.</p> <h3>Behavior When Typing</h3> <ul class="svelte-1al8b51"><li class="svelte-1al8b51">Focus centimeters → type → inches updates instantly</li> <li class="svelte-1al8b51">Focus inches → type → centimeters updates instantly</li> <li class="svelte-1al8b51">Delete everything in one field → opposite field clears automatically</li> <li class="svelte-1al8b51">Enter invalid characters → opposite field stays blank until valid number appears</li></ul> <h2 class="svelte-1al8b51">Why It Feels Instant</h2> <p class="svelte-1al8b51">All math and DOM updates occur in a single browser thread within a few milliseconds. Modern devices handle these operations so quickly that you perceive the change as happening at the same moment you press a key. No delays from network calls or heavy libraries interfere.</p> <h2 class="svelte-1al8b51">Edge Cases Handled Gracefully</h2> <p class="svelte-1al8b51">Pasting a long number works the same way as typing digit by digit. Negative values are accepted and converted correctly since length conversions remain valid in both directions. Extremely large or small numbers stay accurate until JavaScript number limits are reached, far beyond typical real-world use.</p> <h2 class="svelte-1al8b51">FAQ</h2> <details><summary>What happens if I paste a value?</summary> <p class="svelte-1al8b51">Pasting triggers the same instant conversion as typing. The opposite field updates right away.</p></details> <details><summary>Does it support scientific notation?</summary> <p class="svelte-1al8b51">The input accepts it, but the display always shows normal decimal format with five places for readability.</p></details> <details><summary>Why not auto-focus one field?</summary> <p class="svelte-1al8b51">Letting the user choose which unit to enter first feels more natural and flexible.</p></details> <p class="italic-note svelte-1al8b51">Continue reading the next post to learn exactly how five-decimal rounding is applied and why it matters.</p></article></div><!--]--><!--]--></main> <footer class="releative custom-footer svelte-12qhfyh"><div class="container d-flex flex-column flex-md-row justify-content-between align-items-center py-3"><p class="m-0">© 2026 <strong>AxelBase</strong> CM to Inches Converter</p> <div class="d-flex gap-4"><a href="../../privacy" class="svelte-12qhfyh">Privacy</a> <a href="../../terms" class="svelte-12qhfyh">Terms</a></div></div></footer><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_4ff7q5 = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						assets: "/cm-inches-converter"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../_app/immutable/entry/start.C3NZfGAs.js"),
+						import("../../_app/immutable/entry/app.CM1-cQjB.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 6],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    ></script>
+  </body>
+</html>
